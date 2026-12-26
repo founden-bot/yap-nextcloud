@@ -1,0 +1,68 @@
+# Yap: Audio to Text, for Nextcloud
+
+Turns audio and video files in Nextcloud into text. Speech recognition runs in the browser of the person who asks for it, on their own computer. The recording comes from your Nextcloud, the text goes back to your Nextcloud, and no AI service sees either.
+
+![A council meeting written down line by line in Nextcloud, with its times, a player and buttons to save it](https://yapapp.cc/images/yap-nextcloud-preview.png)
+
+## What it does
+
+- **In Files:** the menu of every audio and video file has "Turn into text".
+- **On its own page:** your newest recordings, a file from your computer (it is not uploaded), and Dictate.
+- The text appears line by line, with times. Click a time to hear that line again, correct the line, then save the text as TXT, SRT or VTT beside the recording. A file that is already there is never written over.
+- 99 languages, found by itself or chosen. The app speaks English, German, French, Dutch, Spanish, Italian and Brazilian Portuguese.
+
+## What the server needs
+
+Nextcloud 33, 34 or 35, and about 850 MB of storage for the speech models. No graphics card, no Docker, no Python, no background worker, no API key.
+
+The server fetches the model files from Hugging Face the first time someone needs them (`huggingface.co` and its download hosts must be reachable for that), checks their SHA-256, and keeps them. To fetch them beforehand:
+
+    occ yap:download-model
+
+## What each person's computer needs
+
+| Browser | Speech model | Download, once |
+|---|---|---|
+| Chrome, Edge and other Chromium browsers on a computer with a graphics chip and 8 GB of memory | OpenAI Whisper large-v3-turbo | about 565 MB, from your Nextcloud |
+| Everything else, Firefox and Safari included | OpenAI Whisper small, on the processor | about 250 MB, from your Nextcloud |
+
+The small model makes more mistakes, most of all in names and in languages other than English. The page says when it was used.
+
+Measured on one MacBook with an Apple chip, December 2026: a German recording of 1:46 took 12 seconds with the large model and 20 seconds with the small one; ten minutes took 54 seconds with the large one.
+
+## Installing
+
+Download `yap-<version>.tar.gz` from [Releases](https://github.com/founden-bot/yap-nextcloud/releases), unpack it in the folder your Nextcloud takes extra apps from (`custom_apps` in the Docker image, `apps` elsewhere), and enable it:
+
+    tar -xzf yap-1.0.0.tar.gz -C /var/www/html/custom_apps
+    occ app:enable yap
+
+Removing it: `occ app:remove yap`. Texts people saved stay in their Files.
+
+## Where data goes
+
+| What | Where it goes |
+|---|---|
+| Recordings | From your Nextcloud to the browser of the person who opens them. Nowhere else. |
+| Texts | From that browser to that person's Files, when they press Save. |
+| Speech models | From Hugging Face to your server, once. From your server to each browser, once. |
+| Yap Pro, only for a person who signs in to it | Their email address and the code from the email go from your server to yapapp.cc. After that your server asks yapapp.cc at most twice a day whether the plan runs, sending a random credential made on your server. |
+
+There is no usage tracking in the app.
+
+## Free and Pro
+
+Free, without an account: the first 10 minutes of each recording, and dictation of up to 10 minutes at a time. [Yap Pro](https://yapapp.cc/nextcloud) reads recordings of up to 4 hours. The same plan runs Yap on Mac, Windows, iPhone and Android. Each person signs in on the app's page with the email address of their plan.
+
+## Building it
+
+    npm ci
+    npm run build
+
+makes `dist/yap` and the release archive. PHP is in `lib/`, the page in `src/`. `src/speech/` and `vendor/` are shared with yapapp.cc: the first is Yap's own code, the second the published builds of @huggingface/transformers 4.3.0 (Apache-2.0) and ONNX Runtime Web (MIT). `scripts/models.mjs` pins the model files.
+
+## Licence
+
+AGPL-3.0-or-later. The speech models are OpenAI's Whisper, MIT. Not affiliated with Nextcloud GmbH; Nextcloud is their trademark.
+
+Questions: hello@yapapp.cc or an issue here.

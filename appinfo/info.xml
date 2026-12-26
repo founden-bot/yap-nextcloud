@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>yap</id>
+	<name>Yap: Audio to Text</name>
+	<name lang="de">Yap: Audio in Text</name>
+	<name lang="fr">Yap : audio en texte</name>
+	<name lang="nl">Yap: audio naar tekst</name>
+	<name lang="es">Yap: audio a texto</name>
+	<name lang="it">Yap: da audio a testo</name>
+	<summary>Turn recordings in Files into text in your own browser: no AI service, no GPU server</summary>
+	<summary lang="de">Aufnahmen aus Dateien im eigenen Browser in Text umwandeln: ohne KI-Dienst, ohne GPU-Server</summary>
+	<summary lang="fr">Transformez les enregistrements de Fichiers en texte dans votre navigateur : sans service d’IA ni serveur GPU</summary>
+	<summary lang="nl">Zet opnames uit Bestanden om in tekst in je eigen browser: zonder AI-dienst, zonder GPU-server</summary>
+	<summary lang="es">Convierte grabaciones de Archivos en texto en tu propio navegador: sin servicio de IA ni servidor con GPU</summary>
+	<summary lang="it">Trasforma le registrazioni di File in testo nel tuo browser: senza servizi di IA né server con GPU</summary>
+	<description><![CDATA[Choose **Turn into text** on any audio or video file in Files, or dictate straight into Nextcloud. The text appears line by line with its times. Correct it, copy it, or save it as TXT, SRT or VTT beside the recording.
+
+**The recording stays between your Nextcloud and your computer.** Speech recognition runs in the browser of the person who presses the button. Nothing is sent to an AI service, and the server needs no graphics card, no Docker, no Python and no API key.
+
+- Speech model: OpenAI's open Whisper large-v3-turbo (about 565 MB) in browsers that can use the graphics chip, such as Chrome and Edge on a computer with 8 GB of memory. Other browsers use Whisper small (about 250 MB), which makes more mistakes and takes longer.
+- Your server downloads the model files once from Hugging Face and checks them. After that people's browsers get them from your own Nextcloud, and keep them.
+- 99 languages, found by itself or chosen by you.
+- Listen to any line again with one click while you correct it.
+
+**Free, without an account:** the first 10 minutes of every recording, and dictation of up to 10 minutes at a time.
+**Yap Pro** (paid, from yapapp.cc): recordings of up to 4 hours. Someone who signs in to Yap Pro has their email address and a sign-in code sent from your server to yapapp.cc, and their plan checked there. Recordings and texts are never sent.
+
+By the makers of Yap, private dictation for Mac, Windows, iPhone and Android. Not affiliated with Nextcloud GmbH.]]></description>
+	<description lang="de"><![CDATA[Wähle bei einer Audio- oder Videodatei in Dateien **In Text umwandeln**, oder diktiere direkt in Nextcloud. Der Text erscheint Zeile für Zeile mit Zeitangaben. Korrigiere ihn, kopiere ihn oder speichere ihn als TXT, SRT oder VTT neben der Aufnahme.
+
+**Die Aufnahme bleibt zwischen deiner Nextcloud und deinem Computer.** Die Spracherkennung läuft im Browser der Person, die auf den Knopf drückt. Nichts geht an einen KI-Dienst, und der Server braucht keine Grafikkarte, kein Docker, kein Python und keinen API-Schlüssel.
+
+- Sprachmodell: OpenAIs offenes Whisper large-v3-turbo (etwa 565 MB) in Browsern, die den Grafikchip nutzen können, zum Beispiel Chrome und Edge auf einem Computer mit 8 GB Speicher. Andere Browser nutzen Whisper small (etwa 250 MB), das mehr Fehler macht und länger braucht.
+- Dein Server lädt die Modelldateien einmal von Hugging Face und prüft sie. Danach bekommen die Browser sie von deiner eigenen Nextcloud und behalten sie.
+- 99 Sprachen, automatisch erkannt oder von dir gewählt.
+- Jede Zeile mit einem Klick noch einmal anhören, während du korrigierst.
+
+**Kostenlos, ohne Konto:** die ersten 10 Minuten jeder Aufnahme und Diktate bis 10 Minuten.
+**Yap Pro** (kostenpflichtig, von yapapp.cc): Aufnahmen bis 4 Stunden. Wer sich bei Yap Pro anmeldet, dessen E-Mail-Adresse und Anmeldecode sendet dein Server an yapapp.cc, wo der Plan geprüft wird. Aufnahmen und Texte werden nie gesendet.
+
+Von den Machern von Yap, dem privaten Diktieren für Mac, Windows, iPhone und Android. Nicht mit der Nextcloud GmbH verbunden.]]></description>
+	<version>1.0.0</version>
+	<licence>agpl</licence>
+	<author mail="hello@yapapp.cc" homepage="https://yapapp.cc/nextcloud">Yap (O-mega Enterprise, Inc.)</author>
+	<namespace>Yap</namespace>
+	<documentation>
+		<user>https://yapapp.cc/nextcloud</user>
+		<admin>https://github.com/founden-bot/yap-nextcloud#readme</admin>
+	</documentation>
+	<category>multimedia</category>
+	<category>files</category>
+	<category>ai</category>
+	<website>https://yapapp.cc/nextcloud</website>
+	<bugs>https://github.com/founden-bot/yap-nextcloud/issues</bugs>
+	<repository type="git">https://github.com/founden-bot/yap-nextcloud.git</repository>
+	<screenshot>https://yapapp.cc/images/yap-nextcloud-preview.png</screenshot>
+	<screenshot>https://yapapp.cc/images/yap-nextcloud-files.png</screenshot>
+	<dependencies>
+		<php min-version="8.2"/>
+		<nextcloud min-version="33" max-version="35"/>
+	</dependencies>
+	<commands>
+		<command>OCA\Yap\Command\DownloadModel</command>
+	</commands>
+	<navigations>
+		<navigation>
+			<name>Yap</name>
+			<route>yap.page.index</route>
+			<icon>app.svg</icon>
+			<order>40</order>
+		</navigation>
+	</navigations>
+</info>

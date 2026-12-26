@@ -1,0 +1,21 @@
+{
+  "name": "yap-nextcloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@nextcloud/auth": "2.6.0",
+    "@nextcloud/files": "4.2.1",
+    "@nextcloud/l10n": "3.5.0",
+    "@nextcloud/router": "3.2.0",
+    "mediabunny": "1.66.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "repository": "github:founden-bot/yap-nextcloud"
+}
