@@ -1,5 +1,8 @@
 # Yap: Audio to Text, for Nextcloud
 
+**Languages:** [English](README.md) · [Deutsch (DACH / DSGVO)](README.de.md) · [Português (Brasil & Portugal / LGPD)](README.pt-BR.md)
+
+
 Turns audio and video files in Nextcloud into text. Speech recognition runs in the browser of the person who asks for it, on their own computer. The recording comes from your Nextcloud, the text goes back to your Nextcloud, and no AI service sees either.
 
 ![A council meeting written down line by line in Nextcloud, with its times, a player and buttons to save it](https://yapapp.cc/images/yap-nextcloud-preview.png)
