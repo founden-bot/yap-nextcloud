@@ -87,3 +87,8 @@ Questions: hello@yapapp.cc or an issue here.
 - [Yap Offline Dictation for LibreOffice Writer v1.0.1 (.oxt, MIT)](./libreoffice-companion/yap-libreoffice-1.0.1.oxt)
 - [Offline HIPAA & GDPR Interview Transcription Protocol](./workflow-kit/irb-gdpr-offline-dictation-protocol.md)
 - [Clinical, Legal & Qualitative Research Custom Words Pack (JSON)](./workflow-kit/clinical-legal-research-custom-words-2027.json)
+
+## Back-to-Work 2027 & Offline Transcription
+
+- **Back-to-Work 2027 Setup & Offers (Mac, Windows, iPhone, Android):** [yapapp.cc/back-to-work](https://yapapp.cc/back-to-work?utm_source=github&utm_medium=readme&utm_campaign=yap-nextcloud) ($49 first year, $99 one-time Lifetime, or free 14-day trial with 2 minutes free before creating an account)
+- **Free In-Browser Offline Audio Transcription (zero upload, speaker labels):** [yapapp.cc/offline-transcription](https://yapapp.cc/offline-transcription?utm_source=github&utm_medium=readme&utm_campaign=yap-nextcloud)
