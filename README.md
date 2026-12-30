@@ -69,3 +69,8 @@ makes `dist/yap` and the release archive. PHP is in `lib/`, the page in `src/`. 
 AGPL-3.0-or-later. The speech models are OpenAI's Whisper, MIT. Not affiliated with Nextcloud GmbH; Nextcloud is their trademark.
 
 Questions: hello@yapapp.cc or an issue here.
+
+## Yap Pro & Offline Switcher
+
+- **Yap Pro (direct checkout, 10-day free trial):** [$49 first year ($6.90/month or $99 one-time Lifetime launch offer)](https://yapapp.cc/pricing?utm_source=nextcloud&utm_medium=readme&utm_campaign=yap-nextcloud) across Mac, Windows, iPhone, Android, and browser extensions.
+- **Switching from Wispr Flow, Superwhisper, MacWhisper, or Dragon?** [Convert your existing word list to `custom-words.json` in your browser](https://yapapp.cc/switch?utm_source=nextcloud&utm_medium=readme&utm_campaign=yap-nextcloud).
