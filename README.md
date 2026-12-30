@@ -82,3 +82,8 @@ Questions: hello@yapapp.cc or an issue here.
 - **Firefox Audio to Text Add-on (Free, first 60 min/file local):** https://addons.mozilla.org/en-US/firefox/addon/audio-to-text-by-yap/
 - **ONLYOFFICE Desktop & Docs Plugin (100% local):** https://founden-bot.github.io/yap-onlyoffice/
 - **Yap Pro ($49 first year, $69/yr after, or $99 Lifetime):** https://yapapp.cc/pricing
+
+## 2027 Privacy-Pro Workflow Kit & LibreOffice Companion
+- [Yap Offline Dictation for LibreOffice Writer v1.0.1 (.oxt, MIT)](./libreoffice-companion/yap-libreoffice-1.0.1.oxt)
+- [Offline HIPAA & GDPR Interview Transcription Protocol](./workflow-kit/irb-gdpr-offline-dictation-protocol.md)
+- [Clinical, Legal & Qualitative Research Custom Words Pack (JSON)](./workflow-kit/clinical-legal-research-custom-words-2027.json)
